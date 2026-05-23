@@ -230,11 +230,12 @@ export default class MainScene extends Phaser.Scene {
     //   instead of failing immediately.
     // -------------------------------------------------------------------
     this.socket = io(BACKEND_URL, {
-      transports: ["websocket", "polling"],
-      reconnectionAttempts: 10,
-      reconnectionDelay: 2000,
-      reconnectionDelayMax: 10000,
-    });
+  transports: ["polling", "websocket"],
+  reconnectionAttempts: 15,
+  reconnectionDelay: 3000,
+  reconnectionDelayMax: 15000,
+  timeout: 30000,
+});
 
     this.socket.on("connect_error", (err) => {
       console.warn("Socket connection error:", err.message);
